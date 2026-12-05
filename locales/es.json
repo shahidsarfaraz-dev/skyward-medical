@@ -550,6 +550,11 @@
             "other": "Se han eliminado {{count}} elementos."
           }
         }
+      },
+      "payment": {
+        "pending_payment": {
+          "open_test_payment": "Abrir pago de prueba"
+        }
       }
     }
   },
