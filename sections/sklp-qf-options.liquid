@@ -1,0 +1,33 @@
+{%- comment -%} YMQ options of one product for the nonprofit quote form, fetched with ?section_id= on pick. No prices: the quote gives them. {%- endcomment -%}
+{%- assign src = product.metafields.ymq_option.ymq_product_options.value.data -%}
+{%- comment -%} Older YMQ products keep the same options map in a legacy field that Liquid reads as an object. {%- endcomment -%}
+{%- if src == blank -%}{%- assign src = product.metafields.ymq_option.data -%}{%- endif -%}
+<script type="application/json" data-sklp-qf-opts>[
+  {%- if product and src != blank -%}
+    {%- assign sep = '' -%}
+    {%- for pair in src -%}
+      {%- assign o = pair[1] -%}
+      {%- assign hide = o.hide | append: '' -%}
+      {%- if hide == '1' -%}{%- continue -%}{%- endif -%}
+      {%- assign cut = 0 -%}
+      {%- assign chart = '' -%}
+      {%- if o.alert_text contains 'src="' -%}{%- assign chart = o.alert_text | split: 'src="' | last | split: '"' | first -%}{%- endif -%}
+      {{- sep -}}{"t":{{ o.type | append: '' | json }},"l":{{ o.label | json }},"r":{{ o.required | append: '' | json }},"min":{{ o.min_s | append: '' | json }},"max":{{ o.max_s | append: '' | json }},"a":{{ chart | json }},"v":[
+        {%- assign vsep = '' -%}
+        {%- for vp in o.options -%}
+          {%- assign stock = vp[1].hasstock | append: '' -%}
+          {%- if stock == '0' -%}{%- assign cut = cut | plus: 1 -%}{%- continue -%}{%- endif -%}
+          {{- vsep -}}{{- vp[1].value | json -}}
+          {%- assign vsep = ',' -%}
+        {%- endfor -%}],"x":{{ cut }}}
+      {%- assign sep = ',' -%}
+    {%- endfor -%}
+  {%- endif -%}
+]</script>
+
+{% schema %}
+{
+  "name": "Quote form options",
+  "settings": []
+}
+{% endschema %}

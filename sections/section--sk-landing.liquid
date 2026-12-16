@@ -36,7 +36,7 @@
             {%- endif -%}
           </div>
           <div class="sklp-hero__actions">
-            <a class="sklp-btn sklp-btn--primary" href="{{ quote_link }}">{{ 'prc.landing.request_quote' | t }}{% render 'sklp-arrow' %}</a>
+            <a class="sklp-btn sklp-btn--primary" href="{{ quote_link }}" data-sklp-quote aria-haspopup="dialog" aria-controls="sklp-quote">{{ 'prc.landing.request_quote' | t }}{% render 'sklp-arrow' %}</a>
             <a class="sklp-btn sklp-btn--ghost" href="tel:{{ tel }}">{{ call_label }}</a>
           </div>
         </div>
@@ -113,7 +113,7 @@
             <span class="sklp-item__go">{{ 'prc.landing.lift_go' | t }}</span>
           </span>
         </a>
-        <a class="sklp-item sklp-item--talk sklp-reveal" data-d="2" href="{{ quote_link }}">
+        <a class="sklp-item sklp-item--talk sklp-reveal" data-d="2" href="{{ quote_link }}" data-sklp-quote="advice" aria-haspopup="dialog" aria-controls="sklp-quote">
           <span class="sklp-item__ic">{% render 'sklp-icon', icon: 'chat' %}</span>
           <span>
             <h3>{{ 'prc.landing.talk_h' | t }}</h3>
@@ -231,12 +231,15 @@
         <li>{{ 'prc.landing.c4' | t }}</li>
       </ul>
       <div class="sklp-cta__actions">
-        <a class="sklp-btn sklp-btn--primary" href="{{ quote_link }}">{{ 'prc.landing.request_quote' | t }}{% render 'sklp-arrow' %}</a>
+        <a class="sklp-btn sklp-btn--primary" href="{{ quote_link }}" data-sklp-quote aria-haspopup="dialog" aria-controls="sklp-quote">{{ 'prc.landing.request_quote' | t }}{% render 'sklp-arrow' %}</a>
         <a class="sklp-btn sklp-btn--onDark" href="tel:{{ tel }}">{{ call_label }}</a>
       </div>
     </section>
 
   </div>
+
+  {%- comment -%} Outside the reveal wrappers so the dialog never inherits their hidden state. {%- endcomment -%}
+  {%- render 'sklp-quote-form', phone: phone -%}
 </div>
 
 {% schema %}
@@ -248,7 +251,7 @@
     { "type": "richtext", "id": "subtext", "label": "Hero text" },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "phone", "label": "Phone", "default": "(855) 244-4712" },
-    { "type": "url", "id": "quote_link", "label": "Request a quote link", "info": "Defaults to the contact page." },
+    { "type": "url", "id": "quote_link", "label": "Request a quote link", "info": "Without JavaScript the buttons go here. Defaults to the contact page." },
     { "type": "image_picker", "id": "commitment_image", "label": "Commitment image" }
   ],
   "presets": [ { "name": "Nonprofit care landing" } ]

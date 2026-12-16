@@ -1,0 +1,35 @@
+{%- comment -%} One product row of the quote form; n is a number, or __N__ inside the template the JS clones. {%- endcomment -%}
+{%- assign row_title = 'prc.landing.qf.product_n' | t: num: n -%}
+<li class="sklp-qf__row" data-sklp-qf-row>
+  <div class="sklp-qf__rowin" role="group" aria-labelledby="sklp-qf-p{{ n }}-title" data-sklp-qf-group>
+    <div class="sklp-qf__rowhead">
+      <span class="sklp-qf__rowtitle" id="sklp-qf-p{{ n }}-title" data-sklp-qf-title>{{ row_title }}</span>
+      <button type="button" class="sklp-qf__rm" data-sklp-qf-rm {% if n == 1 %}hidden{% endif %}>
+        {{- 'prc.landing.qf.remove' | t }} <span class="sklp-visually-hidden" data-sklp-qf-title>{{ row_title }}</span>
+      </button>
+    </div>
+    <div class="sklp-qf__grid sklp-qf__grid--row">
+      <div class="sklp-qf__field sklp-qf__field--grow sklp-qf__field--ac">
+        <label for="sklp-qf-p{{ n }}-name" data-f="name">{{ 'prc.landing.qf.product' | t }} <span class="sklp-qf__opt" data-sklp-qf-optname hidden>{{ 'prc.landing.qf.optional' | t }}</span></label>
+        <input id="sklp-qf-p{{ n }}-name" type="text" name="contact[Product {{ n }}]" data-f="name" required
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sklp-qf-p{{ n }}-list" autocomplete="off"
+          placeholder="{{ 'prc.landing.qf.product_hint' | t | escape }}">
+        <ul class="sklp-qf__sugs" id="sklp-qf-p{{ n }}-list" role="listbox" tabindex="-1" aria-label="{{ 'prc.landing.qf.suggest' | t | escape }}" data-sklp-qf-list hidden></ul>
+        <input type="hidden" name="contact[Product {{ n }} link]" data-f="link" disabled>
+      </div>
+      <div class="sklp-qf__field sklp-qf__field--qty">
+        <label for="sklp-qf-p{{ n }}-qty" data-f="qty">{{ 'prc.landing.qf.qty' | t }}</label>
+        <input id="sklp-qf-p{{ n }}-qty" type="number" name="contact[Product {{ n }} quantity]" data-f="qty" inputmode="numeric" min="1" step="1" value="1" required>
+      </div>
+      <div class="sklp-qf__opts" data-sklp-qf-opts hidden></div>
+      <div class="sklp-qf__field sklp-qf__field--full">
+        <label for="sklp-qf-p{{ n }}-specs" data-f="specs"><span data-quote="{{ 'prc.landing.qf.specs' | t | escape }}" data-advice="{{ 'prc.landing.qf.specs_advice' | t | escape }}" data-notes="{{ 'prc.landing.qf.notes' | t | escape }}">{{ 'prc.landing.qf.specs' | t }}</span> <span class="sklp-qf__opt" data-sklp-qf-optspec hidden>{{ 'prc.landing.qf.optional' | t }}</span></label>
+        <textarea id="sklp-qf-p{{ n }}-specs" name="contact[Product {{ n }} specifications]" data-f="specs" rows="2" required
+          placeholder="{{ 'prc.landing.qf.specs_hint' | t | escape }}"
+          data-ph-quote="{{ 'prc.landing.qf.specs_hint' | t | escape }}"
+          data-ph-advice="{{ 'prc.landing.qf.specs_hint_advice' | t | escape }}"
+          data-ph-notes="{{ 'prc.landing.qf.notes_hint' | t | escape }}"></textarea>
+      </div>
+    </div>
+  </div>
+</li>

@@ -1,0 +1,138 @@
+{%- comment -%} Native contact form: no app, keeps Shopify's spam check. Field names stay English so /es/ emails read the same. {%- endcomment -%}
+{%- liquid
+  assign phone = phone | default: '(855) 244-4712'
+  assign row_label = 'prc.landing.qf.product_n' | t: num: '__N__'
+-%}
+{%- assign phone_digits = phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+{%- if phone_digits.size == 10 -%}{%- assign phone_digits = phone_digits | prepend: '+1' -%}{%- endif -%}
+{%- capture phone_html -%}<a class="sklp-qf__tel" href="tel:{{ phone_digits }}">{{ phone | escape }}</a>{%- endcapture -%}
+<dialog class="sklp-qd" id="sklp-quote" aria-labelledby="sklp-qd-title" data-sklp-qd
+  data-added="{{ 'prc.landing.qf.added' | t: title: '__T__' | escape }}"
+  data-removed="{{ 'prc.landing.qf.removed' | t | escape }}"
+  data-found="{{ 'prc.landing.qf.found' | t: num: '__N__' | escape }}"
+  data-err-required="{{ 'prc.landing.qf.err_required' | t | escape }}"
+  data-err-email="{{ 'prc.landing.qf.err_email' | t | escape }}"
+  data-err-qty="{{ 'prc.landing.qf.err_qty' | t | escape }}"
+  data-err-advice="{{ 'prc.landing.qf.err_advice' | t | escape }}"
+  data-sending="{{ 'prc.landing.qf.sending' | t | escape }}"
+  data-choose="{{ 'prc.landing.qf.choose' | t | escape }}"
+  data-optional="{{ 'prc.landing.qf.optional' | t | escape }}"
+  data-loading="{{ 'prc.landing.qf.opts_loading' | t | escape }}"
+  data-shown="{{ 'prc.landing.qf.opts_shown' | t | escape }}"
+  data-err-pick="{{ 'prc.landing.qf.err_pick' | t | escape }}"
+  data-err-choose="{{ 'prc.landing.qf.err_choose' | t | escape }}"
+  data-show-all="{{ 'prc.landing.qf.show_all' | t: num: '__N__' | escape }}"
+  data-err-pick-max="{{ 'prc.landing.qf.err_pick_max' | t: num: '__N__' | escape }}"
+  data-file-note="{{ 'prc.landing.qf.file_note' | t: label: '__L__', email: '__E__' | escape }}"
+  data-file-due="{{ 'prc.landing.qf.file_due' | t: label: '__L__', email: '__E__' | escape }}"
+  data-file-advice="{{ 'prc.landing.qf.file_advice' | t: label: '__L__', email: '__E__' | escape }}"
+  data-new-tab="{{ 'prc.landing.qf.new_tab' | t | escape }}"
+  data-opts-for="{{ 'prc.landing.qf.opts_for' | t: title: '__T__' | escape }}"
+  data-opts-all="{{ 'prc.landing.qf.opts_all' | t | escape }}"
+  data-email="{{ shop.email | escape }}"
+  data-opts-failed="{{ 'prc.landing.qf.opts_failed' | t | escape }}"
+  data-opts-cleared="{{ 'prc.landing.qf.opts_cleared' | t | escape }}"
+  data-show-less="{{ 'prc.landing.qf.show_less' | t | escape }}">
+  {%- form 'contact', id: 'sklp-quote-form', class: 'sklp-qf' -%}
+    {%- if form.posted_successfully? -%}
+      <div class="sklp-qd__head sklp-qd__head--bare">
+        <span></span>
+        <button type="button" class="sklp-qd__x" data-sklp-qd-close aria-label="{{ 'prc.landing.qf.close' | t | escape }}">{% render 'sklp-icon', icon: 'close' %}</button>
+      </div>
+      <div class="sklp-qf__thanks" data-sklp-qf-state="sent">
+        <span class="sklp-qf__thanks-ic">{% render 'sklp-check' %}</span>
+        <h2 id="sklp-qd-title" tabindex="-1">{{ 'prc.landing.qf.thanks_h' | t }}</h2>
+        <p data-sklp-qf-thanks-p data-advice="{{ 'prc.landing.qf.thanks_p_advice' | t | escape }}">{{ 'prc.landing.qf.thanks_p' | t }}</p>
+        <div class="sklp-qf__recap" data-sklp-qf-recap hidden>
+          <p class="sklp-qf__recap-h">{{ 'prc.landing.qf.recap_h' | t }}</p>
+          <ul data-sklp-qf-recap-list></ul>
+        </div>
+        <button type="button" class="sklp-btn sklp-btn--primary" data-sklp-qd-close>{{ 'prc.landing.qf.thanks_back' | t }}</button>
+        <p class="sklp-qf__call">{{ 'prc.landing.qf.thanks_call_html' | t: phone: phone_html }}</p>
+      </div>
+    {%- else -%}
+      <div class="sklp-qd__head">
+        <h2 id="sklp-qd-title" tabindex="-1"
+          data-quote="{{ 'prc.landing.qf.title' | t | escape }}"
+          data-advice="{{ 'prc.landing.qf.title_advice' | t | escape }}">{{ 'prc.landing.qf.title' | t }}</h2>
+        <button type="button" class="sklp-qd__x" data-sklp-qd-close aria-label="{{ 'prc.landing.qf.close' | t | escape }}">{% render 'sklp-icon', icon: 'close' %}</button>
+      </div>
+
+      <div class="sklp-qd__body">
+        <p class="sklp-qf__intro"
+          data-quote="{{ 'prc.landing.qf.intro' | t | escape }}"
+          data-advice="{{ 'prc.landing.qf.intro_advice' | t | escape }}">{{ 'prc.landing.qf.intro' | t }}</p>
+
+        {%- if form.errors -%}
+          <div class="sklp-qf__err" role="alert" tabindex="-1" data-sklp-qf-state="error">
+            <p>{{ 'prc.landing.qf.errors_h' | t }}</p>
+            <ul>
+              {%- for field in form.errors -%}
+                {%- if field == 'form' -%}
+                  <li>{{ form.errors.messages[field] }}</li>
+                {%- else -%}
+                  <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Form]" value="Nonprofit quote request">
+        <input type="hidden" name="contact[Request type]" value="Quote" data-sklp-qf-type>
+        <input type="hidden" name="contact[Page language]" value="{{ request.locale.iso_code }}">
+
+        <fieldset class="sklp-qf__set">
+          <legend>{{ 'prc.landing.qf.contact_h' | t }}</legend>
+          <div class="sklp-qf__grid">
+            <div class="sklp-qf__field sklp-qf__field--wide">
+              <label for="sklp-qf-org">{{ 'prc.landing.qf.org' | t }}</label>
+              <input id="sklp-qf-org" type="text" name="contact[Organization]" autocomplete="organization" required>
+            </div>
+            <div class="sklp-qf__field sklp-qf__field--wide">
+              <label for="sklp-qf-name">{{ 'prc.landing.qf.name' | t }}</label>
+              <input id="sklp-qf-name" type="text" name="contact[name]" autocomplete="name" required {% if customer %}value="{{ customer.name | escape }}"{% endif %}>
+            </div>
+            <div class="sklp-qf__field">
+              <label for="sklp-qf-phone">{{ 'prc.landing.qf.phone' | t }}</label>
+              <input id="sklp-qf-phone" type="tel" name="contact[phone]" autocomplete="tel" required>
+            </div>
+            <div class="sklp-qf__field">
+              <label for="sklp-qf-email">{{ 'prc.landing.qf.email' | t }}</label>
+              <input id="sklp-qf-email" type="email" name="contact[email]" autocomplete="email" spellcheck="false" required {% if customer %}value="{{ customer.email | escape }}"{% endif %}>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sklp-qf__set">
+          <legend>{{ 'prc.landing.qf.products_h' | t }}</legend>
+          <p class="sklp-qf__sethint">{{ 'prc.landing.qf.products_hint' | t }}</p>
+          <p class="sklp-qf__note" data-sklp-qf-advice hidden>{{ 'prc.landing.qf.advice_note' | t }}</p>
+          <ol class="sklp-qf__rows" data-sklp-qf-rows data-label="{{ row_label | escape }}" data-max="10">
+            {%- render 'sklp-quote-row', n: 1 -%}
+          </ol>
+          <template data-sklp-qf-tpl>{%- render 'sklp-quote-row', n: '__N__' -%}</template>
+          <div class="sklp-qf__more">
+            <button type="button" class="sklp-qf__add" data-sklp-qf-add hidden>
+              <span aria-hidden="true">+</span> {{ 'prc.landing.qf.add' | t }}
+            </button>
+            <p class="sklp-qf__hint" data-sklp-qf-max hidden>{{ 'prc.landing.qf.max_html' | t: phone: phone_html }}</p>
+          </div>
+          <p class="sklp-visually-hidden" aria-live="polite" data-sklp-qf-live></p>
+        </fieldset>
+        <p class="sklp-qf__privacy">{{ 'prc.landing.qf.privacy' | t }}</p>
+      </div>
+
+      <div class="sklp-qd__foot">
+        <button type="submit" class="sklp-btn sklp-btn--primary sklp-qf__submit">
+          <span data-quote="{{ 'prc.landing.qf.submit' | t | escape }}" data-advice="{{ 'prc.landing.qf.submit_advice' | t | escape }}">{{ 'prc.landing.qf.submit' | t }}</span>
+          {%- render 'sklp-arrow' -%}
+        </button>
+        <p class="sklp-qf__assure"
+          data-quote="{{ 'prc.landing.qf.assure' | t | escape }}"
+          data-advice="{{ 'prc.landing.qf.assure_advice' | t | escape }}">{{ 'prc.landing.qf.assure' | t }}</p>
+        <p class="sklp-qf__call">{{ 'prc.landing.qf.call_html' | t: phone: phone_html }}</p>
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+</dialog>
